@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطّتك للقدرات الدراسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background-color: white;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .source-link {
+        color: #3498db;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .source-link:hover {
+        color: #2980b9;
+        text-decoration: underline;
+    }
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --background-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: var(--background-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 95%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-back {
+            background-color: var(--danger-color);
+        }
+
+        .btn-suggest {
+            background-color: var(--secondary-color);
+        }
+
+        .source-card {
+            border: 2px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .source-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .source-card.selected {
+            border-color: var(--primary-color);
+            background-color: #e6f2ff;
+        }
+
+        .source-info {
+            flex-grow: 1;
+            text-align: right;
+            margin-left: 15px;
+        }
+
+        .source-link {
+            color: #3498db;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        .progress-option {
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .progress-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .progress-option.selected {
+            border-color: var(--primary-color);
+            background-color: #e6f2ff;
+        }
+
+        .progress-note {
+            color: #e74c3c;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 5px;
+            display: none;
+        }
+
+        .plan-details {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .remaining-days {
+            font-size: 1.2em;
+            color: #e74c3c;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .study-day {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            background: white;
+        }
+
+        .study-day.foundation {
+            background: #e8f4f8;
+            border-color: #3498db;
+        }
+
+        .study-day.practice {
+            background: #e8f8ef;
+            border-color: #2ecc71;
+        }
+
+        .study-day h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .study-day p {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .tips-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-right: 4px solid #ffc107;
+        }
+
+        .common-mistakes {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8d7da;
+            border-radius: 8px;
+            border-right: 4px solid #dc3545;
+        }
+
+        /* تحسين التصميم للجوال */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1, h2 {
+                font-size: 1.5em;
+            }
+
+            .btn {
+                font-size: 1em;
+            }
+
+            .study-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .study-day h3 {
+                font-size: 1em;
+            }
+
+            .study-day p {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Previous sections remain the same -->
+        <div id="main-screen" class="section active">
+            <h1>خطّتك للقدرات</h1>
+            <p style="text-align: center; margin-bottom: 20px;">جاهز تخطط لمستقبلك؟</p>
+            <button class="btn" onclick="goToSection('grade-selection')">ابدأ التخطيط</button>
+    <!-- إضافة الروابط -->
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="https://t.me/Al6re8ll8udrat" target="_blank" class="source-link" style="display: block; margin-bottom: 10px;">رابط قناة خطّتك للقدرات</a>
+        <a href="https://t.me/Qudurat56h" target="_blank" class="source-link" style="display: block; margin-bottom: 20px;">رابط مناقشة خطّتك للقدرات</a>
+        
+        <!-- حسابات المالكين -->
+        <div style="border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px;">
+            <div style="text-align: center;">
+                <p>لو احتجت مساعدة أو واجهتك مشكلة بالموقع، عندك فريق خطّتك:</p>
+                <p><strong>فيصل</strong> <a href="https://t.me/vu1a4" target="_blank" class="source-link">@vu1a4</a></p>
+                <p><strong>نايف</strong> <a href="https://t.me/General_Dudayev" target="_blank" class="source-link">@General_Dudayev</a></p>
+                <p><strong>نواف</strong> <a href="https://t.me/ll7ioui" target="_blank" class="source-link">@ll7ioui</a></p>
+
+            </div>
+        </div>
+    </div>
+</div>
+        <div id="grade-selection" class="section">
+            <h2>اختر مرحلتك الدراسية</h2>
+            <button class="btn" onclick="handleFirstGrade()">الصف الأول الثانوي</button>
+            <button class="btn" onclick="selectGrade('second')">الصف الثاني الثانوي</button>
+            <button class="btn" onclick="selectGrade('third')">الصف الثالث الثانوي</button>
+            <button class="btn" onclick="selectGrade('fourth')">متخرج/متخرجه</button>
+            <button class="btn btn-back" onclick="goToSection('main-screen')">رجوع</button>
+        </div>
+
+        <div id="foundation-sources" class="section">
+            <h2>اختر مصدر التأسيس</h2>
+            <div class="source-card" onclick="selectFoundationSource(this)">
+                <div class="source-info">عماد</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            <div class="source-card" onclick="selectFoundationSource(this)">
+                <div class="source-info">أينشتاين</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            <div class="source-card" onclick="selectFoundationSource(this)">
+                <div class="source-info">محمد المرشد (46 مقطع)</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            <div class="source-card" onclick="selectFoundationSource(this)">
+                <div class="source-info">المنصف (36 مقطع)</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            
+            <button class="btn" onclick="goToSection('training-sources')">التالي</button>
+            <button class="btn btn-back" onclick="goToSection('grade-selection')">رجوع</button>
+        </div>
+
+        <div id="training-sources" class="section">
+            <h2>اختر مصادر التدريب</h2>
+            <div class="source-card" onclick="toggleTrainingSource(this)">
+                <div class="source-info">إيهاب</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            <div class="source-card" onclick="toggleTrainingSource(this)">
+                <div class="source-info">المنصف</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            <div class="source-card" onclick="toggleTrainingSource(this)">
+                <div class="source-info">المفكر</div>
+                <a href="#" class="source-link" onclick="event.stopPropagation()">رابط المصدر</a>
+            </div>
+            <button class="btn" onclick="goToSection('progress-selection')">التالي</button>
+            <button class="btn btn-back" onclick="goToSection('foundation-sources')">رجوع</button>
+        </div>
+
+        <div id="progress-selection" class="section">
+            <h2>اختر مستوى تقدمك في المذاكرة</h2>
+            <div class="progress-option" onclick="selectProgress(this, 1)">في البداية</div>
+            <div class="progress-option" onclick="selectProgress(this, 2)">في منتصف التأسيس</div>
+            <div class="progress-option" onclick="selectProgress(this, 4)">بداية التدريب</div>
+            <div class="progress-option" onclick="selectProgress(this, 5)">في منتصف التدريب</div>
+            <div class="progress-option" onclick="selectProgress(this, 6)">نهاية التدريب</div>
+            <div class="progress-note">اختر الحالة الأقرب لحالتك</div>
+            <button class="btn" onclick="goToSection('date-selection')">التالي</button>
+            <button class="btn btn-back" onclick="goToSection('training-sources')">رجوع</button>
+        </div>
+
+        <div id="date-selection" class="section">
+            <h2>اختر موعد اختبارك</h2>
+            <input type="date" id="exam-date">
+            <div id="date-error" class="error-message"></div>
+            <button class="btn btn-suggest" onclick="suggestDate()">اقتراح موعد</button>
+            <button class="btn" onclick="validateAndGeneratePlan()">إنشاء الخطة</button>
+            <button class="btn btn-back" onclick="goToSection('progress-selection')">رجوع</button>
+        </div>
+
+        <div id="final-plan" class="section">
+            <h2>خطتك الدراسية</h2>
+            <div id="plan-details" class="plan-details"></div>
+            <div class="remaining-days" id="remaining-days"></div>
+            <div id="study-grid" class="study-grid"></div>
+            <div class="tips-section">
+                <h3>نصائح للاختبار:</h3>
+                <ul>
+                    <li>حاول تكثيف تدريبك قدر المستطاع، لأن ذلك سيقوي أساسك بشكل أكبر وأكثر فعالية.</li>
+                    <li>أساسك يجب أن يكون مبنيًا على تركيز تام وعدم التسويف، لأن كلما توقفت، تبدأ بالنسيان.</li>
+                    <li> حافظ على نومك بشكل منتظم وبنظام ثابت. الأفضل أن يكون نومك من الساعة 11 مساءً حتى الصباح، لأن هرمون الميلاتونين هو الذي يساعدك على التركيز أثناء المذاكرة، ويعزز تطورك بشكل أسرع بعد توفيق الله.</li>
+                    <li>لا تفرط في تنويع المصادر اختر المصادر التي تناسبك بشكل مباشر، لأنها ستكون الأكثر فاعلية بالنسبة لك</li>
+                </ul>
+            </div>
+            <div class="common-mistakes">
+                <h3>أخطاء شائعة تجنبها:</h3>
+                <ul>
+                    <li>التسويف وتأجيل المذاكرة.</li>
+                    <li>الاعتماد  على التسريبات وترك التدريب المكثف</li>
+                    <li>الضغط اليومي مثل أخذ مقاطع أو بنوك أعلى من التي توجد في جدولك الأفضل الالتزام بالجدول المعطى لك</li>
+                    <li>عدم المراجعه بانتظام وبشكل مستمر</li>
+                </ul>
+            </div>
+            <!-- إضافة الزر الأخضر هنا -->
+            <button class="btn" style="background-color: #2ecc71;" onclick="showMessage()">اضغط لرؤية الرساله</button>
+            <button class="btn" onclick="goToSection('main-screen')">العودة للبداية</button>
+        </div>
+
+    <script>
+
+const CONSTANTS = {
+    EINSTEIN_SEGMENTS: 57,
+    EMAD_SEGMENTS: 47,
+    MURSHID_SEGMENTS: 46, // إضافة مقاطع محمد المرشد
+    MUNSIF_FOUNDATION_SEGMENTS: 36, // إضافة مقاطع المنصف التأسيسية
+    EHAB_SEGMENTS: 74,
+    EHAB_TESTS: 87,
+    MUNSIF_BANKS: 108,
+    MUFAKKIR_RELEASES: 50,
+    MAX_FOUNDATION_DAYS: 31,
+    MIN_TRAINING_DAYS: 30,
+    MAX_SEGMENTS_PER_DAY: {
+        EHAB: 4,
+        MUNSIF: 3,
+        MUFAKKIR: 3
+    }
+};
+
+        let currentGrade = '';
+        let currentProgress = 0;
+        let selectedFoundationSource = '';
+        let selectedTrainingSources = [];
+
+        function goToSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function handleFirstGrade() {
+            alert('نصيحة: يُفضل التركيز على الدراسة في الصف الأول الثانوي');
+            goToSection('main-screen');
+        }
+
+        function selectGrade(grade) {
+            currentGrade = grade;
+            goToSection('foundation-sources');
+        }
+
+        function selectFoundationSource(element) {
+            document.querySelectorAll('#foundation-sources .source-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedFoundationSource = element.querySelector('.source-info').textContent.trim().split(' ')[0];
+        }
+
+        function toggleTrainingSource(element) {
+    const sourceName = element.querySelector('.source-info').textContent.trim();
+    
+    if (sourceName === 'المنصف' || sourceName === 'المفكر') {
+        // إزالة الاختيار من كل من "المنصف" و"المفكر"
+        document.querySelectorAll('#training-sources .source-card').forEach(card => {
+            const name = card.querySelector('.source-info').textContent.trim();
+            if (name === 'المنصف' || name === 'المفكر') {
+                card.classList.remove('selected');
+            }
+        });
+        // إضافة الاختيار للعنصر الذي تم النقر عليه
+        element.classList.add('selected');
+    } else {
+        // التبديل العادي للمصادر الأخرى
+        element.classList.toggle('selected');
+    }
+
+    // تحديث قائمة المصادر المختارة
+    selectedTrainingSources = Array.from(
+        document.querySelectorAll('#training-sources .source-card.selected')
+    ).map(card => card.querySelector('.source-info').textContent.trim());
+}
+function calculateFoundationSegments(totalSegments, days) {
+    // تعديل عدد المقاطع الكلي بناءً على مستوى التقدم
+    let adjustedTotalSegments = totalSegments;
+    if (currentProgress === 2) { // في منتصف التأسيس
+        adjustedTotalSegments = Math.ceil(totalSegments / 2);
+    }
+
+    const segments = new Array(days).fill(0);
+    const baseSegments = Math.floor(adjustedTotalSegments / days);
+    let remainingSegments = adjustedTotalSegments - (baseSegments * days);
+
+    segments.fill(baseSegments);
+    
+    for (let i = 0; i < remainingSegments; i++) {
+        segments[i % days]++;
+    }
+    
+    return segments;
+}
+        function selectProgress(element, value) {
+            document.querySelectorAll('.progress-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            currentProgress = value;
+        }
+        
+        function suggestDate() {
+            let suggestedDate = new Date();
+            
+            // اقتراح موعد بين شهر وشهرين من اليوم الحالي بغض النظر عن المرحلة الدراسية
+            const randomDays = Math.floor(Math.random() * 30) + 30; // بين 30 و 60 يوم
+            suggestedDate.setDate(suggestedDate.getDate() + randomDays);
+            
+            document.getElementById('exam-date').value = suggestedDate.toISOString().split('T')[0];
+            document.getElementById('date-error').style.display = 'none';
+        }
+
+        function validateAndGeneratePlan() {
+    const examDateStr = document.getElementById('exam-date').value;
+    if (!examDateStr) {
+        showError('يرجى اختيار تاريخ الاختبار');
+        return;
+    }
+
+    const examDate = new Date(examDateStr);
+    const today = new Date();
+    
+    // التحقق من صحة التاريخ
+    if (!validateDate(examDate, today)) {
+        return;
+    }
+
+    // التحقق من اختيار المصادر
+    if (!validateSources()) {
+        return;
+    }
+
+    const diffTime = Math.abs(examDate - today);
+    const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    // معالجة الفترة القصيرة
+    if (totalDays < 20) {
+        showShortTimeMessage();
+        return;
+    }
+
+    hideError();
+    generateStudyPlan(examDate, totalDays);
+}
+
+// دالة التحقق من صحة التاريخ
+function validateDate(examDate, today) {
+    try {
+        if (examDate.toString() === 'Invalid Date') {
+            showError('تاريخ غير صحيح');
+            return false;
+        }
+
+        // تحقق من أن السنة 2025
+        if (examDate.getFullYear() !== 2025) {
+            showError('يرجى اختيار تاريخ في عام 2025');
+            return false;
+        }
+
+        // تحقق من أن التاريخ في المستقبل
+        if (examDate <= today) {
+            showError('يرجى اختيار تاريخ مستقبلي');
+            return false;
+        }
+
+
+        return true;
+    } catch (error) {
+        console.error('Error in validateDate:', error);
+        showError('حدث خطأ في التحقق من التاريخ');
+        return false;
+    }
+}
+function validateAndGeneratePlan() {
+    try {
+        const examDateStr = document.getElementById('exam-date').value;
+        if (!examDateStr) {
+            showError('يرجى اختيار تاريخ الاختبار');
+            return;
+        }
+
+        const examDate = new Date(examDateStr);
+        const today = new Date();
+        
+        // التحقق من صحة التاريخ
+        if (!validateDate(examDate, today)) {
+            return;
+        }
+
+        // التحقق من اختيار المصادر
+        if (!validateSources()) {
+            return;
+        }
+
+        const diffTime = Math.abs(examDate - today);
+        const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        // تأكد من أن عدد الأيام إيجابي ومعقول
+        if (totalDays <= 0 || totalDays > 365) {
+            showError('عدد الأيام غير صالح');
+            return;
+        }
+
+        hideError();
+        generateStudyPlan(examDate, totalDays);
+    } catch (error) {
+        console.error('Error in validateAndGeneratePlan:', error);
+        showError('حدث خطأ في إنشاء الخطة. يرجى المحاولة مرة أخرى');
+    }
+}
+
+
+// دالة التحقق من اختيار المصادر
+function validateSources() {
+    if (!selectedFoundationSource) {
+        showError('يرجى اختيار مصدر التأسيس');
+        return false;
+    }
+
+    if (selectedTrainingSources.length === 0) {
+        showError('يرجى اختيار مصدر واحد على الأقل للتدريب');
+        return false;
+    }
+
+    if (!currentProgress) {
+        showError('يرجى تحديد مستوى تقدمك في المذاكرة');
+        return false;
+    }
+
+    return true;
+}
+
+function generateStudyPlan(examDate, totalDays) {
+    try {
+        const { foundationDays, trainingDays } = calculateStudyDays(totalDays);
+        let studyGridHTML = '';
+
+        // إضافة أيام التأسيس فقط إذا كان في البداية أو في المنتصف
+        if ((currentProgress <= 2) && foundationDays > 0) {
+            studyGridHTML += generateFoundationDays(foundationDays) || '';
+        }
+
+        // إضافة أيام التدريب
+        if (trainingDays > 0) {
+            studyGridHTML += generateTrainingDays(trainingDays, foundationDays) || '';
+        }
+
+        // في حالة عدم وجود محتوى، أضف رسالة خطأ
+        if (!studyGridHTML) {
+            studyGridHTML = '<div class="study-day"><p>لم يتم إنشاء جدول دراسي. يرجى المحاولة مرة أخرى.</p></div>';
+        }
+
+        updatePlanDisplay(examDate, studyGridHTML, totalDays);
+        goToSection('final-plan');
+    } catch (error) {
+        console.error('Error in generateStudyPlan:', error);
+        showError('حدث خطأ في إنشاء الخطة الدراسية');
+    }
+}
+
+function checkContentCompletability(totalDays) {
+    // احتساب الأيام المطلوبة لإكمال المحتوى المختار
+    let requiredDays = 0;
+    const effectiveDaysPerDay = 0.9; // معامل للأيام الفعالة
+    
+    // حساب الأيام المطلوبة لكل مصدر
+    selectedTrainingSources.forEach(source => {
+        let contentAmount = 0;
+        let maxPerDay = 0;
+        
+        switch(source) {
+            case 'إيهاب':
+                contentAmount = CONSTANTS.EHAB_SEGMENTS;
+                maxPerDay = CONSTANTS.MAX_SEGMENTS_PER_DAY.EHAB;
+                break;
+            case 'المنصف':
+                contentAmount = CONSTANTS.MUNSIF_BANKS;
+                maxPerDay = CONSTANTS.MAX_SEGMENTS_PER_DAY.MUNSIF;
+                break;
+            case 'المفكر':
+                contentAmount = CONSTANTS.MUFAKKIR_RELEASES;
+                maxPerDay = CONSTANTS.MAX_SEGMENTS_PER_DAY.MUFAKKIR;
+                break;
+        }
+        
+        // حساب الأيام المطلوبة لهذا المصدر
+        requiredDays = Math.max(requiredDays, Math.ceil(contentAmount / (maxPerDay * effectiveDaysPerDay)));
+    });
+    
+    // مقارنة الأيام المتاحة مع الأيام المطلوبة
+    return totalDays >= requiredDays;
+}
+// دالة حساب أيام الدراسة
+// تحديث دالة حساب أيام الدراسة
+function calculateStudyDays(totalDays) {
+    try {
+        let foundationDays = 0;
+        let trainingDays = totalDays;
+
+        // تأكد من أن totalDays قيمة صحيحة
+        if (!totalDays || totalDays <= 0) {
+            return { foundationDays: 0, trainingDays: 1 };
+        }
+
+        if (currentProgress === 1) {
+            foundationDays = Math.min(CONSTANTS.MAX_FOUNDATION_DAYS, Math.ceil(totalDays * 0.4));
+        } else if (currentProgress === 2) {
+            foundationDays = Math.ceil(Math.min(15, totalDays * 0.2));
+        }
+
+        trainingDays = Math.max(1, totalDays - foundationDays);
+
+        return { foundationDays, trainingDays };
+    } catch (error) {
+        console.error('Error in calculateStudyDays:', error);
+        return { foundationDays: 0, trainingDays: 1 };
+    }
+}
+
+// دالة إنشاء أيام التأسيس
+function generateFoundationDays(foundationDays) {
+    let totalFoundationSegments;
+    
+    if (selectedFoundationSource === 'عماد') {
+        totalFoundationSegments = CONSTANTS.EMAD_SEGMENTS;
+    } else if (selectedFoundationSource === 'أينشتاين') {
+        totalFoundationSegments = CONSTANTS.EINSTEIN_SEGMENTS;
+    } else if (selectedFoundationSource === 'محمد') { // محمد المرشد
+        totalFoundationSegments = CONSTANTS.MURSHID_SEGMENTS;
+    } else if (selectedFoundationSource === 'المنصف') { // المنصف للتأسيس
+        totalFoundationSegments = CONSTANTS.MUNSIF_FOUNDATION_SEGMENTS;
+    }
+    
+    // تعديل عدد المقاطع حسب مستوى التقدم
+    if (currentProgress === 2) {
+        totalFoundationSegments = Math.ceil(totalFoundationSegments / 2);
+    }
+
+    const segmentsSchedule = calculateFoundationSegments(totalFoundationSegments, foundationDays);
+    
+    return segmentsSchedule.map((segments, i) => `
+        <div class="study-day foundation">
+            <h3>اليوم ${i + 1}</h3>
+            <p>${selectedFoundationSource}</p>
+            <p>${segments} مقطع</p>
+        </div>
+    `).join('');
+}
+
+// دالة حساب توزيع مقاطع التأسيس
+function calculateFoundationSegments(totalSegments, days) {
+    const segments = new Array(days).fill(0);
+    const baseSegments = Math.floor(totalSegments / days);
+    let remainingSegments = totalSegments - (baseSegments * days);
+
+    segments.fill(baseSegments);
+    
+    for (let i = 0; i < remainingSegments; i++) {
+        segments[i % days]++;
+    }
+    
+    return segments;
+}
+
+// دالة إنشاء أيام التدريب
+function generateTrainingDays(trainingDays, foundationDays) {
+    const trainingSchedule = calculateTrainingSchedule(trainingDays);
+    let trainingHTML = '';
+
+    for (let i = 0; i < trainingDays; i++) {
+        const dayNumber = foundationDays + i + 1;
+        let trainingContent = '';
+
+        if (selectedTrainingSources.includes('إيهاب')) {
+            trainingContent += generateEhabContent(trainingSchedule.ehab[i]);
+        }
+        if (selectedTrainingSources.includes('المنصف')) {
+            trainingContent += generateMunsifContent(trainingSchedule.munsif[i]);
+        }
+        if (selectedTrainingSources.includes('المفكر')) {
+            trainingContent += generateMufakkirContent(trainingSchedule.mufakkir[i]);
+        }
+
+        trainingHTML += `
+            <div class="study-day practice">
+                <h3>اليوم ${dayNumber}</h3>
+                ${trainingContent}
+            </div>
+        `;
+    }
+
+    return trainingHTML;
+}
+
+// دالة حساب جدول التدريب
+function calculateTrainingSchedule(days) {
+    const distributions = {
+        ehab: distributeTrainingContent(CONSTANTS.EHAB_SEGMENTS, days, 'ehab'),
+        munsif: distributeTrainingContent(CONSTANTS.MUNSIF_BANKS, days, 'munsif'),
+        mufakkir: distributeTrainingContent(CONSTANTS.MUFAKKIR_RELEASES, days, 'mufakkir')
+    };
+
+    return distributions;
+}
+function distributeTrainingContent(total, days, source) {
+    try {
+        // تأكد من أن القيم صحيحة
+        if (!days || days <= 0) return new Array(Math.max(1, days)).fill(0);
+        if (!total || total <= 0) return new Array(days).fill(0);
+        
+        let distribution = new Array(days).fill(0);
+        
+        // تحديد الحد الأقصى للمحتوى في اليوم
+        const maxPerDay = {
+            'ehab': CONSTANTS.MAX_SEGMENTS_PER_DAY.EHAB,
+            'munsif': CONSTANTS.MAX_SEGMENTS_PER_DAY.MUNSIF,
+            'mufakkir': CONSTANTS.MAX_SEGMENTS_PER_DAY.MUFAKKIR
+        }[source] || 3;
+
+        // حساب المحتوى الأساسي لكل يوم
+        let baseContent = Math.min(Math.ceil(total / days), maxPerDay);
+        let remaining = total;
+        
+        // توزيع المحتوى الأساسي
+        for (let i = 0; i < days && remaining > 0; i++) {
+            let todayContent = Math.min(baseContent, remaining);
+            distribution[i] = todayContent;
+            remaining -= todayContent;
+        }
+        
+        // توزيع المحتوى المتبقي
+        let day = 0;
+        while (remaining > 0) {
+            if (distribution[day] < maxPerDay) {
+                distribution[day]++;
+                remaining--;
+            }
+            day = (day + 1) % days;
+            
+            // منع الحلقات غير المنتهية
+            if (day === 0 && remaining > 0 && distribution.every(d => d >= maxPerDay)) {
+                break;
+            }
+        }
+
+        return distribution;
+    } catch (error) {
+        console.error('Error in distributeTrainingContent:', error);
+        return new Array(days).fill(0);
+    }
+}
+// تحديث دالة إنشاء محتوى التدريب
+function generateTrainingContent(segments, source) {
+    if (segments === 'مراجعة' || segments === 0) {
+        return `<p>${source}: مراجعة</p>`;
+    }
+    
+    const contentType = {
+        'ehab': 'مقطع',
+        'munsif': 'بنك',
+        'mufakkir': 'إصدار'
+    }[source] || 'مقطع';
+
+    return segments > 0 ? `<p>${source}: ${segments} ${contentType}</p>` : '';
+}
+
+
+
+// تحديث دالة إنشاء محتوى التدريب
+// تحديث دالة إنشاء محتوى التدريب لعرض أيام المراجعة
+
+
+// تحديث دالة حساب جدول التدريب
+function calculateTrainingSchedule(days) {
+    const ehabTotal = selectedTrainingSources.includes('إيهاب') ? CONSTANTS.EHAB_SEGMENTS : 0;
+    const munsifTotal = selectedTrainingSources.includes('المنصف') ? CONSTANTS.MUNSIF_BANKS : 0;
+    const mufakkirTotal = selectedTrainingSources.includes('المفكر') ? CONSTANTS.MUFAKKIR_RELEASES : 0;
+
+    return {
+        ehab: distributeTrainingContent(ehabTotal, days, 'ehab'),
+        munsif: distributeTrainingContent(munsifTotal, days, 'munsif'),
+        mufakkir: distributeTrainingContent(mufakkirTotal, days, 'mufakkir')
+    };
+}
+
+// دوال إنشاء محتوى التدريب
+function generateEhabContent(segments) {
+    if (segments === 'مراجعة' || segments === 0) {
+        return `<p>إيهاب: مراجعة</p>`;
+    }
+    return segments > 0 ? `<p>إيهاب: ${segments} مقطع</p>` : '';
+}
+
+function generateMunsifContent(banks) {
+    if (banks === 'مراجعة' || banks === 0) {
+        return `<p>المنصف: مراجعة</p>`;
+    }
+    return banks > 0 ? `<p>المنصف: ${banks} بنك</p>` : '';
+}
+
+function generateMufakkirContent(releases) {
+    if (releases === 'مراجعة' || releases === 0) {
+        return `<p>المفكر: مراجعة</p>`;
+    }
+    return releases > 0 ? `<p>المفكر: ${releases} إصدار</p>` : '';
+}
+
+
+// دالة إنشاء محتوى المراجعة
+function generateReviewContent(dayIndex) {
+    let content = '';
+    if (selectedTrainingSources.includes('إيهاب')) {
+        content += `
+            <p>مراجعة اختبارات إيهاب</p>
+            <p>اختبار ${Math.floor(dayIndex % 10) + 1}</p>
+        `;
+    }
+    if (selectedTrainingSources.includes('المنصف')) {
+        content += '<p>مراجعة تسريبات المنصف</p>';
+    }
+    if (selectedTrainingSources.includes('المفكر')) {
+        content += '<p>مراجعة تسريبات المفكر</p>';
+    }
+    return content;
+}
+
+// دالة تحديث عرض الخطة
+function updatePlanDisplay(examDate, studyGridHTML, totalDays) {
+    const planDetails = document.getElementById('plan-details');
+    
+    let planContent = `
+        <p>المرحلة الدراسية: ${currentGrade === 'second' ? 'الصف الثاني الثانوي' : 'الصف الثالث الثانوي'}</p>
+        <p>مصدر التأسيس: ${selectedFoundationSource || 'لم يتم اختياره'}</p>
+        <p>مصادر التدريب: ${selectedTrainingSources.join(' + ') || 'لم يتم الاختيار'}</p>
+        <p>تاريخ الاختبار: ${examDate.toISOString().split('T')[0]}</p>
+        <p>مستوى التقدم: ${getProgressText(currentProgress)}</p>
+    `;
+
+    planDetails.innerHTML = planContent;
+    document.getElementById('remaining-days').textContent = `باقي على اختبارك ${totalDays} يوم`;
+    document.getElementById('study-grid').innerHTML = studyGridHTML;
+}
+
+
+// دالة عرض رسالة المدة القصيرة
+function showShortTimeMessage() {
+    // عرض رسالة المدة القصيرة فقط للمستويات 1 و 2
+    if (currentProgress === 1 || currentProgress === 2) {
+        const planDetails = document.getElementById('plan-details');
+        planDetails.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+                <h3 style="color: #e74c3c; margin-bottom: 20px;">عزيزي الطالب/عزيزتي الطالبه</h3>
+                <p>تاريخ الاختبار قريب جداً ولا يمكن الاستفادة الكاملة من المصادر المحددة</p>
+                <p>يفضل بناء التأسيس او مراجعته خلال المدة المتبقية لك</p>
+                <div style="margin: 20px 0;">
+                    <p><strong>المصادر المقترحة:</strong></p>
+                    <p>- عماد (<a href="#">رابط المصدر</a>)</p>
+                    <p>- أينشتاين (<a href="#">رابط المصدر</a>)</p>
+                </div>
+                <p style="color: #e74c3c; font-weight: bold; margin-top: 20px;">
+                    عند انتهاء الاختبار<br>
+                    يرجى العودة وتحديد موعد جديد لبدء الخطة
+                </p>
+                <p>وفقك الله</p>
+            </div>
+        `;
+        
+        document.getElementById('remaining-days').style.display = 'none';
+        document.getElementById('study-grid').innerHTML = '';
+        goToSection('final-plan');
+    }
+}
+
+// دوال مساعدة للتعامل مع الأخطاء
+function showError(message) {
+    const errorElement = document.getElementById('date-error');
+    errorElement.textContent = message;
+    errorElement.style.display = 'block';
+}
+
+function hideError() {
+    document.getElementById('date-error').style.display = 'none';
+}
+
+// دالة مساعدة لتحويل رقم مستوى التقدم إلى نص
+function getProgressText(progress) {
+    const progressTexts = {
+        1: 'في البداية',
+        2: 'في منتصف التأسيس',
+        4: 'بداية التدريب',
+        5: 'في منتصف التدريب',
+        6: 'نهاية التدريب'
+    };
+    return progressTexts[progress] || '';
+}
+function showMessage() {
+    const modal = document.createElement('div');
+    modal.className = 'modal active';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <h2 style="text-align: center; margin-bottom: 20px;">بسم الله الرحمن الرحيم</h2>
+            <p style="margin-bottom: 15px; line-height: 1.6;">الحمد لله اللي سهل لي إني أسوي هذا الموقع لخطط القدرات وأقدمه لكم لوجه الله أتمنى منكم الدعاء لي ولأبوي رحمه الله ولاهلي وكل من ساعدني والمشرفين اللي تعبوا معاي</p>
+            <p style="margin-bottom: 15px; line-height: 1.6;">بما إنها أول مرة أسوي موقع فممكن يكون فيه بعض الأخطاء وإن شاء الله تكونوا متفهمين حاولت قد ما أقدر أقدمه بشكل مرتب ومفيد لكم أتمنى الموقع يكون عون لكم ويساعدكم في مسيرتكم ويحقق لكم النجاح.</p>
+            <p style="text-align: left;">تحياتي<br/>ماجد الحربي</p>
+            <button onclick="closeModal(this)" class="btn" style="margin-top: 20px;">إغلاق</button>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+function closeModal(button) {
+    button.closest('.modal').remove();
+}
+    </script>
+</body>
+</html>
